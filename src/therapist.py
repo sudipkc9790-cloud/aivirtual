@@ -11,7 +11,7 @@ from enum import Enum
 import logging
 
 from transformers import AutoTokenizer, AutoModelForCausalLM, pipeline
-from langchain.llms import HuggingFacePipeline
+from langchain_community.llms import HuggingFacePipeline
 from langchain.chains import ConversationChain
 from langchain.memory import ConversationBufferMemory
 from langchain.prompts import PromptTemplate
@@ -84,7 +84,7 @@ class AITherapist:
                     "text-generation",
                     model=self.model,
                     tokenizer=self.tokenizer,
-                    max_length=200,
+                    max_new_tokens=100,
                     temperature=0.7,
                     do_sample=True,
                     pad_token_id=self.tokenizer.eos_token_id
@@ -136,7 +136,7 @@ Therapist:"""
         """Load safety keywords and crisis resources"""
         self.crisis_keywords = {
             "suicide": ["suicide", "kill myself", "end it all", "want to die", "better off dead"],
-            "self_harm": ["cut myself", "self-harm", "hurt myself", "burn myself"],
+            "self_harm": ["cut myself", "cutting myself", "self-harm", "hurt myself", "burn myself"],
             "crisis": ["can't take it", "overwhelmed", "hopeless", "helpless", "alone"],
             "emergency": ["right now", "immediately", "tonight", "this moment"]
         }

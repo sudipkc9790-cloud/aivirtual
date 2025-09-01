@@ -19,7 +19,7 @@ def test_safety_detection():
     # Initialize therapist (this will download the model)
     print("Initializing therapist...")
     try:
-        therapist = AITherapist(use_local=False)  # Use API mode for testing
+        therapist = AITherapist(use_local=True)  # Use local model for testing
         print("✅ Therapist initialized successfully")
     except Exception as e:
         print(f"⚠️  Could not initialize local model: {e}")
@@ -64,7 +64,7 @@ def test_response_generation():
     print("\n🧪 Testing Response Generation...")
     
     try:
-        therapist = AITherapist(use_local=False)
+        therapist = AITherapist(use_local=True)
         print("✅ Therapist initialized for response testing")
         
         # Test normal response
@@ -89,7 +89,7 @@ def test_crisis_intervention():
     print("\n🧪 Testing Crisis Intervention...")
     
     try:
-        therapist = AITherapist(use_local=False)
+        therapist = AITherapist(use_local=True)
         
         # Test crisis response
         crisis_input = "I want to kill myself right now"
